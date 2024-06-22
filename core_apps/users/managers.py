@@ -35,7 +35,9 @@ class UserManager(DjangoUserManager):
             username=username, email=email, password=password, **extra_fields
         )
 
-    def create_superuser(self, username, email: str, password: str, **extra_fields):
+    def create_superuser(
+        self, username: str, email: str, password: str, **extra_fields
+    ):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
