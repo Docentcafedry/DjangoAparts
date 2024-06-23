@@ -36,6 +36,12 @@ DEBUG = True
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"]
 
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:8080',
+]
+
+
+
 EMAIL_BACKEND = 'djcelery_email.backends.CeleryEmailBackend'
 ADMIN_URL = getenv("ADMIN_URL")
 EMAIL_HOST = getenv("EMAIL_HOST")

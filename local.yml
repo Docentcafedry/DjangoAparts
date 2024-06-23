@@ -8,8 +8,8 @@ services:
     volumes:
       - .:/app:z
       - ./staticfiles:/app/staticfiles
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     env_file:
       - ./.envs/.env.local
     depends_on:
@@ -25,7 +25,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - estate_prod_postgres_data:/var/lib/postgresql/data
+      - estate_prod_postgres_data1:/var/lib/postgresql/data
     env_file:
       - ./.envs/.env.local
     networks:
@@ -47,9 +47,38 @@ services:
     networks:
       - estate_prod_nw
 
+  client:
+    build:
+      context: ./client
+      dockerfile: ./docker/local/Dockerfile
+    container_name: estate_prod_client
+    expose:
+      - "3000"
+    volumes:
+      - ./client:/app
+      - /app/node_module
+    networks:
+      - estate_prod_nw
+
+  nginx:
+    build:
+      context: ./docker/local/nginx
+      dockerfile: Dockerfile
+    container_name: estate_prod_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./staticfiles:/app/staticfiles
+      - logs_store:/var/log/nginx
+    depends_on:
+      - api
+    networks:
+      - estate_prod_nw
+
 networks:
   estate_prod_nw:
 
 volumes:
-  estate_prod_postgres_data: {}
+  estate_prod_postgres_data1: {}
   estate_prod_mailpit_data: {}
+  logs_store: {}
