@@ -1,3 +1,4 @@
+import os
 from os import getenv, path
 from dotenv import load_dotenv
 from .base import *
@@ -29,7 +30,9 @@ LOGGING = {
 
 
 SITE_NAME = getenv("SITE_NAME")
-SECRET_KEY = getenv("DJANGO_SECRET_KEY", "hwoyL4jVkW_yhJX56yG5ldUSpYdHHyzkFuSAZK7aGSRDMxKOWv8")
+SECRET_KEY = getenv(
+    "DJANGO_SECRET_KEY", "hwoyL4jVkW_yhJX56yG5ldUSpYdHHyzkFuSAZK7aGSRDMxKOWv8"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -37,14 +40,36 @@ DEBUG = True
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"]
 
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:8080',
+    "http://localhost:8080",
 ]
 
 
+if USE_TZ:
+    CELERY_TIMEZONE = TIME_ZONE
 
-EMAIL_BACKEND = 'djcelery_email.backends.CeleryEmailBackend'
+
+EMAIL_BACKEND = "djcelery_email.backends.CeleryEmailBackend"
 ADMIN_URL = getenv("ADMIN_URL")
 EMAIL_HOST = getenv("EMAIL_HOST")
 EMAIL_PORT = getenv("EMAIL_HOST")
 DEFAULT_FROM_EMAIL = getenv("DEFAULT_FROM_EMAIL")
 DOMAIN = getenv("DOMAIN")
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
+CELERY_FLOWER_USER = os.getenv("CELERY_FLOWER_USER")
+CELERY_FLOWER_PASSWORD = os.getenv("CELERY_FLOWER_PASSWORD")
+CELERY_ACCEPT_CONTENT = ["application/json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_RESULT_BACKEND_MAX_RETRIES = 10
+
+CELERY_TASK_SEND_SENT_EVENT = True
+CElERY_RESULT_EXTENDED = True
+
+CELERY_RESULT_BACKEND_ALWAYS_RETRY = True
+CELERY_TASK_TIME_LIMIT = 5 * 60
+
+CELERY_TASK_SOFT_TIME_LIMIT = 60
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+
+CELERY_WORKER_SEND_TASKS_EVENTS = True

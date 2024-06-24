@@ -15,6 +15,7 @@ services:
     depends_on:
       - postgres
       - mailpit
+      - redis
     command: /start
     networks:
       - estate_prod_nw
@@ -60,6 +61,37 @@ services:
     networks:
       - estate_prod_nw
 
+  redis:
+    image: redis:7.2.5-alpine
+    container_name: estate_prod_redis
+    volumes:
+      - estate_prod_redis_data:/data
+    expose:
+      - 6379
+    networks:
+      - estate_prod_nw
+
+
+  celeryworker:
+    <<: *api
+    image: estate_prod_celeryworker
+    container_name: estate_prod_celeryworker
+    command: /start-celeryworker
+
+  celerybeat:
+    <<: *api
+    image: estate_prod_celerybeat
+    container_name: estate_prod_celerybeat
+    command: /start-celerybeat
+
+  flower:
+    <<: *api
+    image: estate_prod_flower
+    container_name: estate_prod_flower
+    command: /start-flower
+    ports:
+      - "5555:5555"
+
   nginx:
     build:
       context: ./docker/local/nginx
@@ -82,3 +114,4 @@ volumes:
   estate_prod_postgres_data1: {}
   estate_prod_mailpit_data: {}
   logs_store: {}
+  estate_prod_redis_data: {}
