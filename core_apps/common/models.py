@@ -34,7 +34,7 @@ class ContentView(TimeStampedModel):
         related_name="content_views",
         verbose_name=_("User"),
     )
-    viewer_ip = models.IPAddressField(
+    viewer_ip = models.GenericIPAddressField(
         verbose_name=_("Viewer IP address"), blank=True, null=True
     )
     last_viewed = models.DateTimeField()
@@ -46,3 +46,18 @@ class ContentView(TimeStampedModel):
 
     def __str__(self):
         return f"{self.content_object} viewed by {self.user.get_full_name if self.user else 'Anonymous'} from IP {self.viewer_ip}"
+
+    @classmethod
+    def record_view(cls, content_object, user: User, viewer_ip: str):
+        content_type = ContentType.objects.get_for_model(content_object)
+        try:
+            view, created = cls.objects.get_or_create(
+                content_type=content_type,
+                object_id=content_object.pkid,
+                user=user,
+                viewer_ip=viewer_ip,
+            )
+            if not created:
+                pass
+        except IntegrityError:
+            pass
