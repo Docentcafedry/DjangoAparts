@@ -6,6 +6,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from djoser.social.views import ProviderAuthView
 
 logger = logging.getLogger(__name__)
 
@@ -93,6 +94,32 @@ class CustomTokenRefreshView(TokenRefreshView):
                 )
 
         return refresh_res
+
+
+class CustomProviderAuthView(ProviderAuthView):
+    def post(self, request: Request, *args, **kwargs) -> Response:
+        provider_res = super().post(request=request, *args, **kwargs)
+
+        if provider_res.status_code == status.HTTP_200_OK:
+            access_token = provider_res.data.get("access")
+            refresh_token = provider_res.data.get("refresh")
+
+            if access_token and refresh_token:
+                set_cookies(
+                    response=provider_res,
+                    access_token=access_token,
+                    refresh_token=refresh_token,
+                )
+
+                provider_res.data.pop("access", None)
+                provider_res.data.pop("refresh", None)
+
+                provider_res.data["message"] = "Logged successfully"
+            else:
+                provider_res.data["message"] = "Login failed"
+                logger.error("Access or refresh token was not found in response data")
+
+        return provider_res
 
 
 class CustomLogout(APIView):

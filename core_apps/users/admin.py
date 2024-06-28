@@ -17,6 +17,7 @@ class UserAdmin(BaseUserAdmin):
         "first_name",
         "last_name",
         "is_superuser",
+        "is_active",
     ]
 
     list_filter = ["is_superuser"]

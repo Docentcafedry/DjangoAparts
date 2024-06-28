@@ -46,11 +46,10 @@ CSRF_TRUSTED_ORIGINS = ["http://localhost:8080"]
 if USE_TZ:
     CELERY_TIMEZONE = TIME_ZONE
 
-
 EMAIL_BACKEND = "djcelery_email.backends.CeleryEmailBackend"
 ADMIN_URL = getenv("ADMIN_URL")
 EMAIL_HOST = getenv("EMAIL_HOST")
-EMAIL_PORT = getenv("EMAIL_HOST")
+EMAIL_PORT = getenv("EMAIL_PORT")
 DEFAULT_FROM_EMAIL = getenv("DEFAULT_FROM_EMAIL")
 DOMAIN = getenv("DOMAIN")
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")

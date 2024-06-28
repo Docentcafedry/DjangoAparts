@@ -6,9 +6,9 @@ from django.core.validators import validate_email
 from django.contrib.auth.models import make_password
 
 
-def validate_email(email: str):
+def validate_email_address(email: str):
     try:
-        validate_email(email=email)
+        validate_email(email)
     except ValidationError:
         raise ValidationError(_("Bad email was provided"))
 
@@ -16,7 +16,7 @@ def validate_email(email: str):
 class UserManager(DjangoUserManager):
     def _create_user(self, username: str, email: str, password: str, **extra_fields):
         email = self.normalize_email(email)
-        validate_email(email)
+        validate_email_address(email)
         global_user_model = apps.get_model(
             self.model._meta.app_label, self.model._meta.object_name
         )
