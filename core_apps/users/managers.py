@@ -14,7 +14,9 @@ def validate_email_address(email: str):
 
 
 class UserManager(DjangoUserManager):
-    def _create_user(self, username: str, email: str, password: str, **extra_fields):
+    def _create_user(
+        self, username: str, email: str, password: str | None, **extra_fields
+    ):
         email = self.normalize_email(email)
         validate_email_address(email)
         global_user_model = apps.get_model(
@@ -26,9 +28,13 @@ class UserManager(DjangoUserManager):
         user.save()
         return user
 
-    def create_user(self, username: str, email: str, password: str, **extra_fields):
-        if not username or not email or not password:
-            raise ValueError(_("Username, Email, Password must be provided"))
+    def create_user(
+        self,
+        username: str,
+        email: str | None = None,
+        password: str | None = None,
+        **extra_fields
+    ):
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
         return self._create_user(

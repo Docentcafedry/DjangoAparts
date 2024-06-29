@@ -65,7 +65,7 @@ class CustomTokenObtainPairView(TokenObtainPairView):
 
 class CustomTokenRefreshView(TokenRefreshView):
     def post(self, request: Request, *args, **kwargs) -> Response:
-        refresh_token = request.COOKIES.get(settings.COOKIE_NAME)
+        refresh_token = request.COOKIES.get("refresh")
 
         if refresh_token:
             request.data["refresh"] = refresh_token
