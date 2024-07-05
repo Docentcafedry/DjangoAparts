@@ -34,7 +34,7 @@ class UserCreationForm(BaseUserCreationForm):
         return email
 
     def clean_username(self):
-        username = self.cleaned_data["email"]
+        username = self.cleaned_data["username"]
         # Do whatever you want
         if User.objects.filter(username=username).exists():
             raise forms.ValidationError(self.error_messages["duplicate_username"])
