@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
 from phonenumber_field.modelfields import PhoneNumberField
 from core_apps.common.models import TimeStampedModel
+from django.db.models import Avg
 
 # Create your models here.
 
@@ -99,3 +100,7 @@ class Profile(TimeStampedModel):
     def save(self, *args, **kwargs):
         self.update_reputation()
         super().save(*args, **kwargs)
+
+    def get_average_rating(self):
+        average = self.user.received_ratings.aggregate(reating_avg=Avg("rating"))
+        return average
