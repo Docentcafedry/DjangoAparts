@@ -178,7 +178,7 @@ class PostSerializer(TaggitSerializer, BasePostSerializer):
     tags = TagListSerializerField()
     replies = ReplySerializer(many=True, read_only=True)
 
-    class Meta(BasePostSerializer):
+    class Meta(BasePostSerializer.Meta):
         fields = BasePostSerializer.Meta.fields + ["body", "tags", "replies"]
 
     def create(self, validated_data):

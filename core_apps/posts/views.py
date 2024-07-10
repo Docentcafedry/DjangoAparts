@@ -31,10 +31,10 @@ class StandardResultsSetPagination(PageNumberPagination):
 
 class PostListAPIView(generics.ListAPIView):
     serializer_class = PostSerializer
-    filter_backends = PostFilter
+    filter_class = PostFilter
     pagination_class = StandardResultsSetPagination
     permission_classes = [permissions.AllowAny]
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "posts"
 
     def get_queryset(self):
