@@ -20,15 +20,21 @@ class Post(TimeStampedModel):
         User, on_delete=models.CASCADE, verbose_name=_("Author"), related_name="posts"
     )
     bookmarked_by = models.ManyToManyField(
-        User, related_name="bookmarked_posts", verbose_name=_("Bookmarked posts")
+        User,
+        related_name="bookmarked_posts",
+        verbose_name=_("Bookmarked posts"),
+        blank=True,
     )
     upvotes = models.PositiveIntegerField(default=0, verbose_name=_("Upvotes"))
     upvoted_by = models.ManyToManyField(
-        User, related_name="upvoted_posts", verbose_name=_("Upvoted posts")
+        User, related_name="upvoted_posts", verbose_name=_("Upvoted posts"), blank=True
     )
     downvotes = models.PositiveIntegerField(default=0, verbose_name=_("Downvotes"))
     downvoted_by = models.ManyToManyField(
-        User, related_name="downvoted_posts", verbose_name=_("Downvoted posts")
+        User,
+        related_name="downvoted_posts",
+        verbose_name=_("Downvoted posts"),
+        blank=True,
     )
     content_views = GenericRelation(ContentView, related_query_name="posts")
 

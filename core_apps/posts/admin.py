@@ -8,7 +8,7 @@ from core_apps.common.admin import ContentViewInline
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = ["title", "tag_list", "get_total_views"]
-    inlines = [ContentView]
+    inlines = [ContentViewInline]
 
     def get_total_views(self, obj):
         content_type = ContentType.objects.get_for_model(obj)

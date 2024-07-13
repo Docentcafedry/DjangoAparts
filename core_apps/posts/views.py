@@ -45,9 +45,9 @@ class PostListAPIView(generics.ListAPIView):
 
 class MyPostsListAPIView(generics.ListAPIView):
     serializer_class = PostSerializer
-    filter_backends = PostFilter
+    filter_class = PostFilter
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "posts"
 
     def get_queryset(self):
@@ -76,7 +76,7 @@ class PostDetailAPIView(generics.RetrieveAPIView):
 
     def record_post_view(self, post: Post):
         content_type = ContentType.objects.get_for_model(post)
-        viewer_ip = self.get_client_ip
+        viewer_ip = self.get_client_ip()
         user = self.request.user
 
         obj, created = ContentView.objects.update_or_create(
@@ -96,14 +96,14 @@ class PostDetailAPIView(generics.RetrieveAPIView):
         return ip
 
 
-class CreatePostAPIView(generics.CreateAPIView):
+class PostCreateAPIView(generics.CreateAPIView):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
     renderer_classes = [CustomJSONRenderer]
-    object_label = "create_post"
     permission_classes = [CanCreateOrEditPost]
+    object_label = "post"
 
-    def perform_create(self, serializer):
+    def perform_create(self, serializer) -> None:
         serializer.save()
 
 
@@ -130,9 +130,10 @@ class PostUpdateAPIView(generics.UpdateAPIView):
 
     def update(self, request, *args, **kwargs):
         super().update(request, *args, **kwargs)
-        updated_post = Post.objects.annotate(
-            replies_count=Count("replies").get(pk=self.post_instance.pk)
+        updated_post = Post.objects.annotate(replies_count=Count("replies")).get(
+            pk=self.post_instance.pk
         )
+
         resp_data = self.get_serializer(updated_post).data
         return Response(resp_data)
 
@@ -172,9 +173,9 @@ class UnBookmarkPostAPIView(APIView):
 
 class BookmarkedPostAPIView(generics.ListAPIView):
     serializer_class = PostSerializer
-    filter_backends = PostFilter
+    filter_class = PostFilter
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "posts"
 
     def get_queryset(self):
@@ -188,7 +189,7 @@ class ReplyCreateAPIView(generics.CreateAPIView):
     queryset = Reply.objects.all()
     serializer_class = ReplySerializer
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "reply"
 
     def perform_create(self, serializer):
@@ -202,7 +203,7 @@ class ReplyListAPIView(generics.ListAPIView):
     queryset = Reply.objects.all()
     serializer_class = ReplySerializer
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "replies"
 
     def get_queryset(self):
@@ -227,7 +228,7 @@ class UpvotePostAPIView(APIView):
 class DownvotePostAPIView(APIView):
     def patch(self, request, post_id):
         post = get_object_or_404(Post, id=post_id)
-        serializer = UpvotePostSerializer(post, data={}, context={"request": request})
+        serializer = DownvotePostSerializer(post, data={}, context={"request": request})
         if serializer.is_valid():
             serializer.save()
             return Response(
@@ -239,7 +240,7 @@ class DownvotePostAPIView(APIView):
 class PopularTagsListAPIView(generics.ListAPIView):
     serializer_class = PopularTagSerializer
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "top_posts_tags"
 
     def get_queryset(self):
@@ -249,19 +250,19 @@ class PopularTagsListAPIView(generics.ListAPIView):
 class TopPostsListAPIView(generics.ListAPIView):
     serializer_class = TopPostSerializer
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "top_posts"
 
     def get_queryset(self):
         return Post.objects.annotate(
             replies_count=Count("replies"), view_count=Count("content_views")
-        ).order_by("-upvoted", "-content_views", "-replies_count")[:6]
+        ).order_by("-upvotes", "-content_views", "-replies_count")[:6]
 
 
 class PostsByTagListAPIView(generics.ListAPIView):
     serializer_class = PostByTagSerializer
     pagination_class = StandardResultsSetPagination
-    renderer_classes = CustomJSONRenderer
+    renderer_classes = [CustomJSONRenderer]
     object_label = "posts"
 
     def get_queryset(self):

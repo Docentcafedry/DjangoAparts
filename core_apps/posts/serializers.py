@@ -5,6 +5,7 @@ from core_apps.posts.models import Post, Reply
 from django.contrib.contenttypes.models import ContentType
 from core_apps.common.models import ContentView
 from taggit.serializers import TaggitSerializer, TagListSerializerField
+from django.db.models import F
 
 User = get_user_model()
 
@@ -24,8 +25,8 @@ class TopPostSerializer(serializers.ModelSerializer):
     avatar = serializers.SerializerMethodField()
 
     class Meta:
-        model: Post
-        fields: [
+        model = Post
+        fields = [
             "id",
             "title",
             "slug",
@@ -44,8 +45,8 @@ class TopPostSerializer(serializers.ModelSerializer):
         ]
 
     def get_avatar(self, obj):
-        if object.author.profile.avatar:
-            return object.author.profile.avatar
+        if obj.author.profile.avatar:
+            return obj.author.profile.avatar.url
         return None
 
 
@@ -75,7 +76,7 @@ class ReplySerializer(serializers.ModelSerializer):
 
     def get_avatar(self, obj):
         if obj.author.profile.avatar:
-            return obj.author.profile.avatar
+            return obj.author.profile.avatar.url
         return None
 
 
@@ -102,14 +103,15 @@ class DownvotePostSerializer(serializers.ModelSerializer):
         user = self.context["request"].user
         if user in instance.upvoted_by.all():
             instance.upvoted_by.remove(user)
-            instance.upvotes -= 1
+            instance.upvotes = F("upvotes") - 1
         if user not in instance.downvoted_by.all():
             instance.downvoted_by.add(user)
-            instance.downvotes += 1
+            instance.downvotes = F("downvotes") + 1
         else:
             instance.downvoted_by.remove(user)
-            instance.downvotes -= 1
+            instance.downvotes = F("downvotes") - 1
         instance.save()
+        instance.refresh_from_db()
         return instance
 
 
@@ -140,11 +142,11 @@ class BasePostSerializer(serializers.ModelSerializer):
             "replies_count",
             "avatar",
         ]
-        read_only_fields = ["id", "slug", "created_at", "updated_at"]
+        read_only_fields = ["id", "slug", "created_at", "updated_at", "author_username"]
 
     def get_avatar(self, obj):
         if obj.author.profile.avatar:
-            return obj.author.profile.avatar
+            return obj.author.profile.avatar.url
         return None
 
     def get_is_bookmarked(self, obj: Post):
@@ -158,16 +160,18 @@ class BasePostSerializer(serializers.ModelSerializer):
         created_time = created_time.strftime("%Y-%m-%d %H:%M:%S")
         return created_time
 
-    def get_update_at(self, obj: Post):
+    def get_updated_at(self, obj: Post):
         updated_time = obj.updated_at
         updated_time = updated_time.strftime("%Y-%m-%d %H:%M:%S")
         return updated_time
 
     def get_view_count(self, obj: Post):
         content_type = ContentType.objects.get_for_model(obj)
-        return ContentView.objects.filter(content_type=content_type, object_id=obj.id)
+        return ContentView.objects.filter(
+            content_type=content_type, object_id=obj.pkid
+        ).count()
 
-    def get_upvoted(self, obj: Post):
+    def get_is_upvoted(self, obj: Post):
         user = self.context["request"].user
         if user.is_authenticated:
             return obj.upvoted_by.filter(id=user.id).exists()
@@ -179,6 +183,7 @@ class PostSerializer(TaggitSerializer, BasePostSerializer):
     replies = ReplySerializer(many=True, read_only=True)
 
     class Meta(BasePostSerializer.Meta):
+        model = Post
         fields = BasePostSerializer.Meta.fields + ["body", "tags", "replies"]
 
     def create(self, validated_data):
@@ -194,6 +199,8 @@ class PostSerializer(TaggitSerializer, BasePostSerializer):
             setattr(instance, key, value)
         if tags:
             instance.tags.set(tags)
+        instance.save()
+        return instance
 
 
 class PostByTagSerializer(TaggitSerializer, BasePostSerializer):
