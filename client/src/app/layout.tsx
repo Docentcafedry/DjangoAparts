@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { openSans, robotoSlab } from "@/lib/fonts";
+import React from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 

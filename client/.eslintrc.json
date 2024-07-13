@@ -2,7 +2,7 @@
 	"ignorePatterns": ["src/components/ui/**"],
 	"extends": [
 		"next/core-web-vitals",
-		"standart",
+		"standard",
 		"plugin:tailwindcss/recommended",
 		"prettier"
 	],
