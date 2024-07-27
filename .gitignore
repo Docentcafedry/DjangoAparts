@@ -202,3 +202,5 @@ client/.vercel
 # typescript
 *.tsbuildinfo
 client/next-env.d.ts
+
+.env.local

@@ -4,6 +4,7 @@ import "./globals.css";
 import { openSans, robotoSlab } from "@/lib/fonts";
 import React from "react";
 import { ThemeProvider } from "@/components/theme-provider";
+import ReduxProvider from "@/lib/redux/provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,14 +21,16 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={`${openSans.variable} ${robotoSlab.variable}`}>
-				<ThemeProvider
-					attribute="class"
-					defaultTheme="system"
-					enableSystem
-					disableTransitionOnChange
-				>
-					{children}
-				</ThemeProvider>
+				<ReduxProvider>
+					<ThemeProvider
+						attribute="class"
+						defaultTheme="system"
+						enableSystem
+						disableTransitionOnChange
+					>
+						{children}
+					</ThemeProvider>
+				</ReduxProvider>
 			</body>
 		</html>
 	);
