@@ -6,6 +6,7 @@ import React from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import ReduxProvider from "@/lib/redux/provider";
 import Toast from "@/components/Toast";
+import PersistAuth from "@/utils/PersistAuth";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,6 +25,7 @@ export default function RootLayout({
 			<body className={`${openSans.variable} ${robotoSlab.variable}`}>
 				<Toast />
 				<ReduxProvider>
+					<PersistAuth />
 					<ThemeProvider
 						attribute="class"
 						defaultTheme="system"
