@@ -16,13 +16,15 @@ import { usePathname } from "next/navigation";
 import { leftNavLinks } from "@/constants";
 import Link from "next/link";
 import Image from "next/image";
+import { useAuthNavigation } from "@/app/hooks/useAuthNavigation";
 
 function LefNavContent() {
 	const pathname = usePathname();
+	const { filteredNavLinks } = useAuthNavigation();
 
 	return (
 		<section className="flex flex-col gap-2 pt-3">
-			{leftNavLinks.map((linkItem) => {
+			{filteredNavLinks.map((linkItem) => {
 				const isActive =
 					(pathname.includes(linkItem.path) && pathname.length > 1) ||
 					pathname === linkItem.path;
@@ -54,6 +56,7 @@ function LefNavContent() {
 }
 
 export default function MobileMenu() {
+	const { handleLogout, isAuthenticated } = useAuthNavigation();
 	return (
 		<Sheet>
 			<SheetTrigger asChild className="cursor-pointer">
@@ -78,20 +81,35 @@ export default function MobileMenu() {
 					</SheetClose>
 
 					<SheetFooter>
-						<SheetClose asChild>
-							<Link href="/register">
-								<Button className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
-									Register
-								</Button>
-							</Link>
-						</SheetClose>
-						<SheetClose asChild>
-							<Link href="/login">
-								<Button className="lime-gradient small-medium light-border-2 btn-tertiary text-babyPowder min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
-									Login
-								</Button>
-							</Link>
-						</SheetClose>
+						{isAuthenticated ? (
+							<SheetClose asChild>
+								<Link href="/register">
+									<Button
+										onClick={handleLogout}
+										className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none"
+									>
+										Logout
+									</Button>
+								</Link>
+							</SheetClose>
+						) : (
+							<>
+								<SheetClose asChild>
+									<Link href="/register">
+										<Button className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
+											Register
+										</Button>
+									</Link>
+								</SheetClose>
+								<SheetClose asChild>
+									<Link href="/login">
+										<Button className="lime-gradient small-medium light-border-2 btn-tertiary text-babyPowder min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
+											Login
+										</Button>
+									</Link>
+								</SheetClose>
+							</>
+						)}
 					</SheetFooter>
 				</div>
 			</SheetContent>

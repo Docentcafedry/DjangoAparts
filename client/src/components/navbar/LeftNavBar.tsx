@@ -5,13 +5,16 @@ import { usePathname } from "next/navigation";
 import React from "react";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { useAuthNavigation } from "@/app/hooks/useAuthNavigation";
 
 export default function LeftNavBar() {
 	const pathname = usePathname();
+	const { handleLogout, filteredNavLinks, isAuthenticated } =
+		useAuthNavigation();
 	return (
 		<section className="bg-baby_rich light-border custom-scrollbar shadow-platinum sticky left-0 top-0 flex h-screen flex-col justify-between overflow-y-auto border-r p-6 pt-36 max-sm:hidden lg:w-[297px] dark:shadow-none">
 			<div className="flex flex-1 flex-col gap-6">
-				{leftNavLinks.map((linkItem) => {
+				{filteredNavLinks.map((linkItem) => {
 					const isActive =
 						(pathname.includes(linkItem.path) && pathname.length > 1) ||
 						pathname === linkItem.path;
@@ -45,17 +48,28 @@ export default function LeftNavBar() {
 				})}
 			</div>
 			<div className="flex flex-col gap-3">
-				<Link href="/register">
-					<Button className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
-						Register
+				{isAuthenticated ? (
+					<Button
+						onClick={handleLogout}
+						className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none"
+					>
+						Logout
 					</Button>
-				</Link>
+				) : (
+					<>
+						<Link href="/register">
+							<Button className="electricIndigo-gradient small-medium light-border-2 btn-tertiary text-babyPowder mt-4 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
+								Register
+							</Button>
+						</Link>
 
-				<Link href="/login">
-					<Button className="lime-gradient small-medium light-border-2 btn-tertiary text-babyPowder min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
-						Login
-					</Button>
-				</Link>
+						<Link href="/login">
+							<Button className="lime-gradient small-medium light-border-2 btn-tertiary text-babyPowder min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
+								Login
+							</Button>
+						</Link>
+					</>
+				)}
 			</div>
 		</section>
 	);
