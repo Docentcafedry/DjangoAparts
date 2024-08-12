@@ -1,5 +1,6 @@
 "use client";
 import { AuthFormHeader, LoginForm } from "@/components/forms/auth";
+import OAuthButtons from "@/components/OAuthButtons";
 
 export default function LoginPage() {
 	return (
@@ -19,6 +20,7 @@ export default function LoginPage() {
 						<span className="dark:text-platinum px-2 text-sm">Or</span>
 						<div className="bg-richBlack dark:bg-platinum h-px flex-1"></div>
 					</div>
+					<OAuthButtons />
 				</div>
 			</div>
 		</div>

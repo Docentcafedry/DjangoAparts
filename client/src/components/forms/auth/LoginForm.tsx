@@ -3,7 +3,7 @@ import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLoginUserMutation } from "@/lib/redux/features/auth/AuthApiSlice";
 import { useRouter } from "next/navigation";
-import { useAppDispatch } from "@/lib/redux/hooks/typedHooks";
+import { useAppDispatch } from "@/app/hooks/typedHooks";
 import { useForm } from "react-hook-form";
 import { loginUserSchema, TLoginUserSchema } from "@/lib/validationSchemas";
 import { extractErrorMessage } from "@/utils";
@@ -12,6 +12,7 @@ import { FormFieldComponent } from "@/components/forms/FormFieldComponent";
 import { MailIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Spinner from "@/components/Spinner";
+import { setAuth } from "@/lib/redux/features/auth/AuthSlice";
 
 export default function LoginForm() {
 	const [loginUser, { isLoading }] = useLoginUserMutation();
@@ -37,6 +38,7 @@ export default function LoginForm() {
 			await loginUser(values).unwrap();
 			toast.success("Successfully logged in into your account.");
 			router.push("/welcome");
+			dispatch(setAuth());
 			reset();
 		} catch (e) {
 			const errorMessage = extractErrorMessage(e);

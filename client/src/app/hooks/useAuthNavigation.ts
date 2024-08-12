@@ -1,7 +1,7 @@
 import { leftNavLinks } from "@/constants";
 import { useLogoutUserMutation } from "@/lib/redux/features/auth/AuthApiSlice";
 import { logout } from "@/lib/redux/features/auth/AuthSlice";
-import { useAppDispatch, useAppSelector } from "@/lib/redux/hooks/typedHooks";
+import { useAppDispatch, useAppSelector } from "./typedHooks";
 import { extractErrorMessage } from "@/utils";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";

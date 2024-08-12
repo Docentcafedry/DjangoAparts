@@ -1,9 +1,25 @@
-import React from "react";
+"use client";
+import { useSocialAuth } from "@/app/hooks/useSocialsAuth";
+import { useSocialAuthenticationMutation } from "@/lib/redux/features/auth/AuthApiSlice";
+import { Suspense } from "react";
+import Spinner from "@/components/Spinner";
 
 export default function GoogleLoginPage() {
 	return (
-		<div>
-			<h1 className="dark:text-pumpkin text-6xl">Google login Page</h1>
-		</div>
+		<Suspense
+			fallback={
+				<div className="flex-center pt-32">
+					<Spinner size="xl"></Spinner>
+				</div>
+			}
+		>
+			<GoogleLoginContent></GoogleLoginContent>
+		</Suspense>
 	);
+}
+
+function GoogleLoginContent() {
+	const [googleAuthenticate] = useSocialAuthenticationMutation();
+	useSocialAuth(googleAuthenticate, "google-oauth2");
+	return null;
 }

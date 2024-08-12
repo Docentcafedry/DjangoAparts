@@ -2,7 +2,7 @@
 
 import { getCookie } from "cookies-next";
 
-import { useAppDispatch } from "@/lib/redux/hooks/typedHooks";
+import { useAppDispatch } from "@/app/hooks/typedHooks";
 import { useEffect } from "react";
 import { setAuth, logout } from "@/lib/redux/features/auth/AuthSlice";
 
