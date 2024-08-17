@@ -32,8 +32,14 @@ export default function AuthAvatar() {
 			{profile && (
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<Avatar className="border-pumpkin cursor-pointer flex items-center justify-center px-4">
-							<AvatarImage src={profile?.avatar}></AvatarImage>
+						<Avatar className="border-pumpkin cursor-pointer flex items-center justify-center px-2">
+							<AvatarImage
+								src={profile.avatar}
+								alt="auth-image"
+								height={28}
+								width={28}
+								className="rounded-lg"
+							></AvatarImage>
 							<AvatarFallback>
 								<CircleUser className="dark:text-platinum size-8"></CircleUser>
 							</AvatarFallback>

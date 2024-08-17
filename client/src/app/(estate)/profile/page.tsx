@@ -62,7 +62,7 @@ function ProfilePageContent() {
 				</div>
 			</div>
 			<div className="flex cursor-pointer flex-row justify-between">
-				<Link href="/profiles/edit">
+				<Link href="/profile/edit">
 					<Button className="h3-semibold electricIndigo-gradient text-babyPowder w-64 rounded-lg">
 						Update Profile
 					</Button>

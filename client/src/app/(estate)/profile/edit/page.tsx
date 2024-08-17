@@ -1,5 +1,6 @@
 import { AuthFormHeader } from "@/components/forms/auth";
 import type { Metadata } from "next";
+import EditProfileForm from "@/components/forms/profile/EditProfileForm";
 
 export const metadata: Metadata = {
 	title: "Alpha Apartments | Profile Edit",
@@ -12,7 +13,7 @@ export default function EditProfilePage() {
 			<AuthFormHeader title="Update Profile"></AuthFormHeader>
 			<div className="mt-7 sm:mx-auto sm:w-full sm:max-w-[480px]">
 				<div className="bg-lightGrey dark:bg-deepBlueGrey rounded-xl px-6 py-12 shadow sm:rounded-lg sm:px-12 md:rounded-3xl">
-					<p>Update profile form</p>
+					<EditProfileForm />
 				</div>
 			</div>
 		</div>
