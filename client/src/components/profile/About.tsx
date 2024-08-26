@@ -24,6 +24,7 @@ import ProtectedRoutes from "../ProtectedRoutes";
 function AboutContent() {
 	const { data, isLoading } = useGetUserProfileQuery();
 	const profile = data?.profile;
+	console.log(profile);
 
 	if (isLoading) {
 		return (

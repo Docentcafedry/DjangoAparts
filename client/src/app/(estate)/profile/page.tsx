@@ -6,6 +6,8 @@ import About from "@/components/profile/About";
 import Posts from "@/components/profile/Posts";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import Issues from "@/components/forms/profile/Issues";
+import AssignedIssues from "@/components/forms/profile/AssignedIssues";
 
 export const metadata: Metadata = {
 	title: "Alpha Apartments | User Profile",
@@ -57,6 +59,10 @@ function ProfilePageContent() {
 
 						<About />
 
+						<Issues></Issues>
+
+						<AssignedIssues />
+
 						<Posts />
 					</Tabs>
 				</div>
@@ -67,7 +73,7 @@ function ProfilePageContent() {
 						Update Profile
 					</Button>
 				</Link>
-				<Link href="/apartament">
+				<Link href="/apartment">
 					<Button className="h3-semibold electricIndigo-gradient text-babyPowder w-64 rounded-lg">
 						Add Your Apartament
 					</Button>

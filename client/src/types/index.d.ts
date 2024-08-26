@@ -192,7 +192,7 @@ export interface IssueData {
 }
 
 export interface ReportIssueData extends IssueData {
-	apartmentId: string;
+	apartmentId: string | undefined;
 }
 
 export interface Issue {
