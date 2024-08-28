@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import TenantsCards from "@/components/cards/TenantCards";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
