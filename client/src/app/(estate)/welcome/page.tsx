@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import PostCards from "@/components/cards/PostCards";
 
 export const metadata: Metadata = {
 	title: "Omni Apartments | Welcome",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function WelcomePage() {
 	return (
 		<div>
-			<h1 className="dark:text-pumpkin text-6xl ">Welcome to our project!</h1>
+			<PostCards></PostCards>
 		</div>
 	);
 }

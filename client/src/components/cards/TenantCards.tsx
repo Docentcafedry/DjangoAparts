@@ -126,7 +126,10 @@ function TenantsCardsContent() {
 					<p>No tenants found!</p>
 				)}
 			</div>
-			<PaginationSection totalPages={totalPages}></PaginationSection>
+			<PaginationSection
+				totalPages={totalPages}
+				entityType="user"
+			></PaginationSection>
 		</div>
 	);
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { setCurrentPage } from "@/lib/redux/features/users/UsersSlice";
+import { setCurrentPage as setUserCurrentPage } from "@/lib/redux/features/users/UsersSlice";
+import { setCurrentPage as setPostCurrentPage } from "@/lib/redux/features/posts/postSlice";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/typedHooks";
 import {
 	Pagination,
@@ -13,26 +14,35 @@ import {
 
 interface PaginationProps {
 	totalPages: number;
+	entityType: "user" | "post";
 }
 
-export default function PaginationSection({ totalPages }: PaginationProps) {
+export default function PaginationSection({
+	totalPages,
+	entityType,
+}: PaginationProps) {
 	const dispatch = useAppDispatch();
-	const currentPage = useAppSelector((state) => state.user.page);
+	const currentPage = useAppSelector((state) =>
+		entityType === "user" ? state.user.page : state.post.page
+	);
+
+	const setCurrentPageAction =
+		entityType === "user" ? setUserCurrentPage : setPostCurrentPage;
 
 	const handlePreviousClock = () => {
 		if (currentPage > 1) {
-			dispatch(setCurrentPage(currentPage - 1));
+			dispatch(setCurrentPageAction(currentPage - 1));
 		}
 	};
 
 	const handleNextClick = () => {
 		if (currentPage < totalPages) {
-			dispatch(setCurrentPage(currentPage + 1));
+			dispatch(setCurrentPageAction(currentPage + 1));
 		}
 	};
 
 	return (
-		<Pagination className="bg-platinum drk:bg-eerieBlack dark:text-platinum mt-4 rounded-full">
+		<Pagination className="bg-platinum dark:bg-eerieBlack dark:text-platinum mt-4 rounded-full">
 			<PaginationContent>
 				<PaginationItem className="cursor-pointer">
 					<PaginationPrevious

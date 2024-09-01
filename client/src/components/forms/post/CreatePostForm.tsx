@@ -43,7 +43,7 @@ function CreatePostFormContent() {
 			const target = e.target as HTMLInputElement;
 			const targetValue = target.value.trim();
 
-			if (targetValue !== "" && !field.value.include(targetValue)) {
+			if (targetValue !== "" && !field.value.includes(targetValue)) {
 				setValue("tags", [...field.value, targetValue], {
 					shouldValidate: true,
 				});
