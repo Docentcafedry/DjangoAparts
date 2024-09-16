@@ -18,6 +18,7 @@ import { getRepliesText } from "@/types/getRepliesText";
 import { sortByDateDescending } from "@/types/sortByDate";
 import RepliesList from "./RepliesList";
 import { MessageCircleMoreIcon } from "lucide-react";
+import CreateReplyForm from "../forms/reply/CreateReplyForm";
 
 interface PostDetailProps {
 	params: {
@@ -98,7 +99,7 @@ function PostDetailContent({ params }: PostDetailProps) {
 
 			<CardContent className="border-b-eerieBlack dark:border-gray dark:text-platinum border-b border-dashed">
 				<h2 className="h2-semibold dark:text-pumpkin mt-3">
-					Add your reply here
+					<CreateReplyForm params={params}></CreateReplyForm>
 				</h2>
 				<p className="dark:text-pumpkin text-lg text-black"></p>
 			</CardContent>

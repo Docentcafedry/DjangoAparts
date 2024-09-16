@@ -1,6 +1,7 @@
 import Navbar from "@/components/navbar/Navbar";
 import React from "react";
 import LeftNavBar from "@/components/navbar/LeftNavBar";
+import RightNavBar from "@/components/navbar/RightNavBar";
 
 interface LayoutProps {
 	children: React.ReactNode;
@@ -19,7 +20,7 @@ export default function layout({ children }: LayoutProps) {
 					<div>{children}</div>
 				</section>
 				<div className="dark:text-pumpkin md:block hidden text-xl">
-					Right navbar
+					<RightNavBar></RightNavBar>
 				</div>
 			</div>
 		</main>
