@@ -22,7 +22,7 @@ import { EyeIcon, MessageSquareQuoteIcon } from "lucide-react";
 
 export default function BookmarkedPostsCards() {
 	const { data, isLoading } = useGetAllMyBookmarksQuery();
-	const bookmarkedPost = data?.bookmarked_posts;
+	const bookmarkedPost = data?.posts;
 
 	const sortedBookmarkedPosts = sortByDateDescending(
 		bookmarkedPost?.results ?? [],

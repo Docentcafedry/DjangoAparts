@@ -21,14 +21,14 @@ export default function RightNavBar() {
 							<Link
 								key={post.id}
 								href={`/post/${post.slug}`}
-								className="flex cursor-pointer items-center justify-between gap-7"
+								className="flex cursor-pointer items-center gap-2"
 							>
 								<p className="hover:text-electricIndigo dark:text-platinum dark:hover:text-lime-500">
 									{post.title.length > 20
 										? post.title.substring(0, 20)
 										: post.title}
-									<ChevronRight className="tab-icon text-pumpkin"></ChevronRight>
 								</p>
+								<ChevronRight className="tab-icon text-pumpkin"></ChevronRight>
 							</Link>
 						))
 					) : (
@@ -39,11 +39,11 @@ export default function RightNavBar() {
 			<div>
 				<h3 className="h3-semibold dark:text-lime-500">Popular Tags</h3>
 				<div className="mt-7 flex w-full flex-col gap-[30px]">
-					{tagsData && tagsData.popular_tags.results.length > 0 ? (
-						tagsData?.popular_tags.results.slice(0, 5).map((tag) => (
+					{tagsData && tagsData.top_posts_tags.results?.length > 0 ? (
+						tagsData.top_posts_tags.results.slice(0, 5).map((tag) => (
 							<Link
 								key={tag.slug}
-								href={`/tags/${tag.slug}`}
+								href={`/tags/${tag.slug}/`}
 								className="flex cursor-pointer items-center gap-2"
 							>
 								<div className="flex items-center gap-2">

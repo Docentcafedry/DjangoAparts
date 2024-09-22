@@ -20,9 +20,8 @@ export function useSocialAuth(authenticate: any, provider: string) {
 				.unwrap()
 				.then(() => {
 					dispatch(setAuth());
-					console.log("from hook");
 					toast.success("Successfully logged in");
-					router.push("/profile");
+					router.push("/welcome");
 				})
 				.catch(() => {
 					toast.error("Loggin failed! Try again");

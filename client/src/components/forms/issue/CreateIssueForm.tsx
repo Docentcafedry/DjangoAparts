@@ -27,6 +27,7 @@ export default function CreateIssueForm() {
 	const { data } = useGetMyApartmentQuery();
 
 	const apartment = data?.apartment;
+	console.log(data);
 
 	const [reportIssue, { isLoading }] = useReportIssueMutation();
 	const router = useRouter();

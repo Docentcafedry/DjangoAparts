@@ -101,7 +101,7 @@ function PostDetailContent({ params }: PostDetailProps) {
 				<h2 className="h2-semibold dark:text-pumpkin mt-3">
 					<CreateReplyForm params={params}></CreateReplyForm>
 				</h2>
-				<p className="dark:text-pumpkin text-lg text-black"></p>
+				<p className="dark:text-pumpkin text-lg text-black">dsadsa</p>
 			</CardContent>
 		</Card>
 	);

@@ -100,7 +100,7 @@ class CustomProviderAuthView(ProviderAuthView):
     def post(self, request: Request, *args, **kwargs) -> Response:
         provider_res = super().post(request=request, *args, **kwargs)
 
-        if provider_res.status_code == status.HTTP_200_OK:
+        if provider_res.status_code == status.HTTP_201_CREATED:
             access_token = provider_res.data.get("access")
             refresh_token = provider_res.data.get("refresh")
 
@@ -114,7 +114,7 @@ class CustomProviderAuthView(ProviderAuthView):
                 provider_res.data.pop("access", None)
                 provider_res.data.pop("refresh", None)
 
-                provider_res.data["message"] = "Logged successfully"
+                provider_res.data["message"] = "Logged шт successfully"
             else:
                 provider_res.data["message"] = "Login failed"
                 logger.error("Access or refresh token was not found in response data")

@@ -53,7 +53,11 @@ export default function AddRatingForm() {
 
 	return (
 		<div>
-			<form noValidate className="flex w-full flex-col gap-4">
+			<form
+				noValidate
+				onSubmit={handleSubmit(onSubmit)}
+				className="flex w-full flex-col gap-4"
+			>
 				<FormFieldComponent
 					label={`${username}'s username`}
 					name="rated_user_username"

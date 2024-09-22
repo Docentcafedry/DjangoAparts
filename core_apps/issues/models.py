@@ -72,8 +72,8 @@ class Issue(TimeStampedModel):
         old_assigned_to = None
 
         if is_existing_instance:
-            issue = Issue.objects.filter(pk=self.pk)
-            old_assigned_to = self.assigned_to
+            issue = Issue.objects.get(pk=self.pk)
+            old_assigned_to = issue.assigned_to
         super().save(*args, **kwargs)
 
         if (

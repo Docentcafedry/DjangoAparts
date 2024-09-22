@@ -116,7 +116,7 @@ export interface RepliesResponse {
 }
 
 export interface BookmarkedPostsResponse {
-	bookmarked_posts: {
+	posts: {
 		count: number;
 		next: null | string;
 		previous: null | string;
@@ -142,7 +142,7 @@ interface PopularTag {
 }
 
 export interface PopularTagResponse {
-	popular_tags: {
+	top_posts_tags: {
 		count: number;
 		next: null | string;
 		previous: null | string;

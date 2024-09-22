@@ -17,8 +17,8 @@ export default function AddRatingPage() {
 				linkText="Back to Technicians Page"
 				linkHref="/technicians"
 			></AuthFormHeader>
-			<div className="mt-7 sm:msx-auto sm:w-full sm:max-w-[480px]">
-				<div className="bg-lightGrey dark:bg-eerieBlueGrey rounded-xl px-6 py-12  shadow sm:px-12 sm:rounded-lg md:rounded-3xl">
+			<div className="mt-7 sm:mx-auto sm:w-full sm:max-w-[480px]">
+				<div className="bg-lightGrey dark:bg-deepBlueGrey rounded-xl px-6 py-12  shadow sm:px-12 sm:rounded-lg md:rounded-3xl">
 					<AddRatingForm></AddRatingForm>
 				</div>
 			</div>
