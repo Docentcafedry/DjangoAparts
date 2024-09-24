@@ -76,7 +76,7 @@ export default function TechniciansCards() {
 										country_of_origin={technician.country_of_origin}
 										occupation={technician.occupation}
 										date_joined={technician.date_joined}
-										average_rating={technician.average_rating}
+										average_rating={technician.average_rating.reating_avg}
 									></TechniciansCardDetails>
 								</CardDescription>
 								<div className="flex-center">

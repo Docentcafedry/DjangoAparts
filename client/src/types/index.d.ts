@@ -361,7 +361,9 @@ export interface Profile {
 	reputation: number;
 	date_joined: string;
 	avatar?: string;
-	average_rating: number;
+	average_rating: {
+		reating_avg: number;
+	};
 	apartment: {
 		id: string;
 		created_at: string;

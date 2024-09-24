@@ -79,10 +79,12 @@ export default function AuthAvatar() {
 						</DropdownMenuItem>
 						<DropdownMenuItem
 							onClick={handleLogout}
-							className="flex items-center justify-center gap-2"
+							className="auth-nav cursor-pointer"
 						>
-							<LogOut></LogOut>
-							Log out
+							<div className="flex items-center justify-center gap-2">
+								<LogOut></LogOut>
+								Log out
+							</div>
 						</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
